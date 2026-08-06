@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RACCT // Autonomous-Only Thesis</title>
+<meta name="description" content="Internal pitch: why racct.com skips the human-driver era and goes fleet-native from day one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <span class="brand__mark">[R]</span>
+      <span class="brand__name">racct.com</span>
+      <span class="brand__sep">::</span>
+      <span class="brand__doc">internal_memo.txt</span>
+    </div>
+    <div class="topbar__meta">
+      <span class="pill pill--live"><span class="dot"></span> LIVE</span>
+      <span id="clock" class="clock">--:--:-- UTC</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__crumbs">
+        <span>~/racct</span>
+        <span class="sep">/</span>
+        <span>memos</span>
+        <span class="sep">/</span>
+        <span class="active">autonomous_only.md</span>
+      </div>
+      <div class="hero__prompt"><span class="prompt">$</span> <span id="typed">cat autonomous_only.md</span><span class="caret">_</span></div>
+      <h1 class="hero__title">
+        <span class="line">HUMANS ARE v0.</span>
+        <span class="line accent">FLEETS ARE v1.</span>
+      </h1>
+      <p class="hero__sub">
+        The winner of local delivery in 2028 has a fleet, not drivers. This memo lays out the leapfrog, the wedge, and the case to the team.
+      </p>
+      <div class="hero__stats">
+        <div class="stat">
+          <div class="stat__num">100K+</div>
+          <div class="stat__lbl">Starship deliveries / week on campuses</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">1M+</div>
+          <div class="stat__lbl">Zipline autonomous deliveries to date</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">2028</div>
+          <div class="stat__lbl">The year the moat closes</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num accent-text">0</div>
+          <div class="stat__lbl">Human drivers in the target end-state</div>
+        </div>
+      </div>
+      <div class="hero__toc">
+        <a href="#leapfrog">01 // the leapfrog</a>
+        <a href="#path">02 // the path</a>
+        <a href="#team">03 // the pitch to the team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01 -->
+  <section id="leapfrog" class="section">
+    <div class="container">
+      <div class="section__head">
+        <div class="section__id">// 01</div>
+        <h2 class="section__title">the leapfrog</h2>
+        <p class="section__kicker">Route by distance and payload. Match the right autonomous form-factor to the trip. Humans don't enter the graph.</p>
+      </div>
+
+      <div class="routing">
+        <div class="routing__row routing__row--head">
+          <div>tier</div><div>distance</div><div>form-factor</div><div>payload</div><div>unit econ</div>
+        </div>
+        <div class="routing__row">
+          <div class="t">T1</div>
+          <div class="num">&lt; 1 mi</div>
+          <div>sidewalk bots</div>
+          <div>&lt; 20 lb</div>
+          <div class="g">low CAPEX / high density</div>
+        </div>
+        <div class="routing__row">
+          <div class="t">T2</div>
+          <div class="num">1 – 5 mi</div>
+          <div>drones</div>
+          <div>&lt; 8 lb</div>
+          <div class="g">air = no traffic tax</div>
+        </div>
+        <div class="routing__row">
+          <div class="t">T3</div>
+          <div class="num">5+ mi</div>
+          <div>autonomous vans</div>
+          <div>&lt; 500 lb</div>
+          <div class="g">multi-stop batching</div>
+        </div>
+      </div>
+
+      <h3 class="h3">// proof points already in the wild</h3>
+      <div class="proof">
+        <article class="card">
+          <header class="card__head">
+            <span class="card__tag">T1 // sidewalk</span>
+            <span class="card__id">01</span>
+          </header>
+          <h4 class="card__name">Starship Technologies</h4>
+          <div class="card__stat">100K+ <span>deliveries / week</span></div>
+          <p>Live on ~50 US college campuses. Six-wheeled, 20 lb payload, works in rain. Proves sidewalk autonomy is a solved problem for &lt;1mi trips.</p>
+        </article>
+        <article class="card">
+          <header class="card__head">
+            <span class="card__tag">T2 // air</span>
+            <span class="card__id">02</span>
+          </header>
+          <h4 class="card__name">Zipline</h4>
+          <div class="card__stat">1M+ <span>autonomous flights</span></div>
+          <p>Rwanda national blood supply since 2016. Now running for Walmart in Arkansas &amp; Sweetgreen ops. P2 platform hovers and lowers a package on a tether. This is the 1-5 mi solution.</p>
+        </article>
+        <article class="card">
+          <header class="card__head">
+            <span class="card__tag">T1 // sidewalk</span>
+            <span class="card__id">03</span>
+          </header>
+          <h4 class="card__name">Coco Robotics</h4>
+          <div class="card__stat">500K+ <span>LA deliveries</span></div>
+          <p>Restaurant-grade sidewalk bots across LA, Austin, Miami, Helsinki. Contracted with DoorDash + Uber. Dense-urban validation, not just campus.</p>
+        </article>
+        <article class="card">
+          <header class="card__head">
+            <span class="card__tag">T3 // road</span>
+            <span class="card__id">04</span>
+          </header>
+          <h4 class="card__name">Nuro / Cartken</h4>
+          <div class="card__stat">L4 <span>autonomy on public roads</span></div>
+          <p>Nuro's driverless vans have racked up hundreds of thousands of grocery + retail miles for Kroger, Domino's, 7-Eleven. Cartken adds mid-tier robots for Uber Eats. The T3 layer exists.</p>
+        </article>
+      </div>
+
+      <div class="edge">
+        <div class="edge__label">// racct's edge</div>
+        <p class="edge__body">Every operator above is <em>vertical</em>: one form-factor, one category. racct is <span class="accent-text">category-agnostic routing</span> — a resale bike frame, a takeout burrito, a returned Amazon box, and a prescription bottle all enter the same request layer and get dispatched to the right tier by distance and payload. We don't build the fleet. We're the exchange that clears it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02 -->
+  <section id="path" class="section section--alt">
+    <div class="container">
+      <div class="section__head">
+        <div class="section__id">// 02</div>
+        <h2 class="section__title">the path</h2>
+        <p class="section__kicker">Pick one campus/urban wedge in a PAVE Act state. Rent fleets. Ship local resale first. Compound from there.</p>
+      </div>
+
+      <h3 class="h3">// wedge selection</h3>
+      <div class="wedge">
+        <div class="wedge__col">
+          <div class="wedge__label">geography</div>
+          <ul class="list">
+            <li><span class="tick">&gt;</span> Austin, TX <span class="note">(PAVE Act; Starship + Coco + Avride live)</span></li>
+            <li><span class="tick">&gt;</span> Columbus, OH <span class="note">(PAVE Act; dense student pop; Nuro history)</span></li>
+            <li><span class="tick">&gt;</span> Tempe, AZ <span class="note">(PAVE Act; Waymo halo; ASU campus)</span></li>
+          </ul>
+          <p class="wedge__why">All three ship autonomous rigs on public sidewalks and roads without per-city fights. Regulatory tailwind, not headwind.</p>
+        </div>
+        <div class="wedge__col">
+          <div class="wedge__label">category</div>
+          <ul class="list">
+            <li><span class="tick">&gt;</span> Local resale first (couches, bikes, monitors)</li>
+            <li><span class="tick">&gt;</span> Facebook Marketplace's biggest unsolved pain: <em>who moves it</em></li>
+            <li><span class="tick">&gt;</span> Buyer + seller both want a bot, not a stranger's Civic</li>
+          </ul>
+          <p class="wedge__why">Resale is the perfect wedge: high-margin trips, low SLA sensitivity, and every completed handoff is content for the feed.</p>
+        </div>
+      </div>
+
+      <h3 class="h3">// operating model — rent, don't own</h3>
+      <div class="model">
+        <p>We do <span class="strike">not</span> buy robots. We sign fleet-as-a-service contracts and route across them:</p>
+        <div class="vendors">
+          <span class="vendor">Serve Robotics</span>
+          <span class="vendor">Coco</span>
+          <span class="vendor">Cartken</span>
+          <span class="vendor">Starship</span>
+          <span class="vendor">Nuro</span>
+          <span class="vendor">Zipline</span>
+          <span class="vendor">Avride</span>
+        </div>
+        <p class="model__note">CAPEX stays on their balance sheet. We ship a routing layer, a marketplace, and a brand. The graph of vendors is our moat, not the wheels.</p>
+      </div>
+
+      <h3 class="h3">// 3-phase rollout</h3>
+      <div class="phases">
+        <div class="phase">
+          <div class="phase__head">
+            <div class="phase__num">PHASE 01</div>
+            <div class="phase__win">months 0-6</div>
+          </div>
+          <div class="phase__name">wedge // one city, one bot vendor</div>
+          <ul class="list list--tight">
+            <li><span class="tick">&gt;</span> Austin. Sign Coco or Avride. T1 only.</li>
+            <li><span class="tick">&gt;</span> Local resale + campus errands.</li>
+            <li><span class="tick">&gt;</span> Target: 1,000 deliveries/week, &lt;1 mi.</li>
+            <li><span class="tick">&gt;</span> Prove SLA, price point, and repeat rate.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="phase__head">
+            <div class="phase__num">PHASE 02</div>
+            <div class="phase__win">months 6-18</div>
+          </div>
+          <div class="phase__name">stack // add tiers, add cities</div>
+          <ul class="list list--tight">
+            <li><span class="tick">&gt;</span> Layer T2 (Zipline / drone partner) for 1-5 mi.</li>
+            <li><span class="tick">&gt;</span> Layer T3 (Nuro / Cartken van) for 5+ mi.</li>
+            <li><span class="tick">&gt;</span> Open Columbus + Tempe. Same playbook.</li>
+            <li><span class="tick">&gt;</span> Expand categories: retail returns, groceries.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <div class="phase__head">
+            <div class="phase__num">PHASE 03</div>
+            <div class="phase__win">months 18-36</div>
+          </div>
+          <div class="phase__name">clear // become the exchange</div>
+          <ul class="list list--tight">
+            <li><span class="tick">&gt;</span> 15+ metros, 5+ fleet vendors.</li>
+            <li><span class="tick">&gt;</span> Routing engine picks vendor per trip in real time.</li>
+            <li><span class="tick">&gt;</span> Marketplaces, retailers, and brands plug in via API.</li>
+            <li><span class="tick">&gt;</span> racct = the demand aggregator for autonomous delivery.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 -->
+  <section id="team" class="section">
+    <div class="container">
+      <div class="section__head">
+        <div class="section__id">// 03</div>
+        <h2 class="section__title">the pitch to the team</h2>
+        <p class="section__kicker">Read this before the next standup. If we're honest about what we're building, some of what's on the roadmap this week is off it.</p>
+      </div>
+
+      <div class="manifesto">
+        <div class="manifesto__row">
+          <div class="manifesto__k">01</div>
+          <div class="manifesto__v">
+            <h4>humans are v0.</h4>
+            <p>Every human-driver marketplace ever built has hit the same wall: acquisition cost climbs, retention rots, insurance eats margin, and the driver is also the churn. We are not going to be the one company that finally makes gig work profitable. We're going to be the company that skipped the era.</p>
+          </div>
+        </div>
+        <div class="manifesto__row">
+          <div class="manifesto__k">02</div>
+          <div class="manifesto__v">
+            <h4>every hour on driver retention is an hour not on the moat.</h4>
+            <p>Onboarding funnels, background checks, driver support, referral bounties, insurance policy, 1099 tax UX — none of it compounds. The routing engine, the vendor graph, the marketplace flywheel, the API — all of it compounds. Every eng-week we spend making humans work is a week Uber, DoorDash, and Amazon are already ten years ahead on.</p>
+          </div>
+        </div>
+        <div class="manifesto__row">
+          <div class="manifesto__k">03</div>
+          <div class="manifesto__v">
+            <h4>the winner of local delivery in 2028 has a fleet, not drivers.</h4>
+            <p>By 2028 the cost curve on autonomous delivery crosses the cost curve on human delivery in every dense metro. The incumbent playbook is to bolt bots on top of a driver network. Ours is to start on the other side of the curve and never build the driver network at all. That is the whole bet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="choice">
+        <div class="choice__col choice__col--bad">
+          <div class="choice__label">path a // more of the same</div>
+          <ul>
+            <li>hire drivers</li>
+            <li>fight for supply</li>
+            <li>race Uber and DoorDash on their turf</li>
+            <li>margin capped by 1099 economics</li>
+            <li>indistinguishable from every marketplace since 2013</li>
+          </ul>
+        </div>
+        <div class="choice__col choice__col--good">
+          <div class="choice__label">path b // the leapfrog</div>
+          <ul>
+            <li>rent fleets, don't own them</li>
+            <li>route by distance + payload</li>
+            <li>own the demand + the exchange</li>
+            <li>margin expands as fleets get cheaper</li>
+            <li>we are the only company on this path</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="finalprompt">
+        <div class="finalprompt__line"><span class="prompt">$</span> racct --mode autonomous --drivers 0</div>
+        <div class="finalprompt__line finalprompt__line--out">&gt; committing to the leapfrog.</div>
+        <div class="finalprompt__line finalprompt__line--out">&gt; deprecating v0.</div>
+        <div class="finalprompt__line finalprompt__line--out accent-text">&gt; the moat starts monday.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__inner">
+    <div>racct.com &nbsp;::&nbsp; internal_memo &nbsp;::&nbsp; do not distribute</div>
+    <div>rev 001 &nbsp;//&nbsp; author: i.m-i &nbsp;//&nbsp; status: <span class="accent-text">for the team</span></div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
